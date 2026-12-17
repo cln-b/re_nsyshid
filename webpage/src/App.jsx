@@ -8,6 +8,11 @@ export default function App() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (window.location.port === "8853") {
+      localStorage.setItem("deviceIp", window.location.hostname);
+      navigate("/dashboard", { replace: true });
+      return;
+    }
     const savedIp = localStorage.getItem("deviceIp");
     if (savedIp) {
       setIp(savedIp);

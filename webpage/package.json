@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "build:sd": "vite build && node scripts/sd.mjs",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",

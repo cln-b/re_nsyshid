@@ -25,6 +25,7 @@
 #include "endpoints/infinityendpoints.h"
 #include "endpoints/skylanderendpoints.h"
 #include "endpoints/status.h"
+#include "endpoints/webui.h"
 
 #include <forward_list>
 
@@ -107,16 +108,12 @@ void make_server() {
     DEBUG_FUNCTION_LINE("Server started.");
 
     try {
-        // Empty endpoint to allow for device discovery.
-        server.when("/")->requested([](const HttpRequest &req) {
-            return HttpResponse{200, "text/plain", "re_nsyshid"};
-        });
-
         registerStatusEndpoints(server);
         registerSkylanderEndpoints(server);
         registerInfinityEndpoints(server);
         registerDimensionsEndpoints(server);
         registerFileEndpoints(server);
+        registerWebUi(server);
 
         // TODO: Make the port configurable
         server.startListening(8853);
@@ -273,6 +270,8 @@ void ConfigMenuClosedCallback() {
 INITIALIZE_PLUGIN() {
     initLogging();
     DEBUG_FUNCTION_LINE("INITIALIZE_PLUGIN of re_nsyshid!");
+    NotificationModule_InitLibrary();
+    WUPSStorageAPI::GetOrStoreDefault(ENABLE_SERVER_CONFIG_ID, enableServer, ENABLE_SERVER_DEFAULT_VALUE);
 
     WUPSConfigAPIOptionsV1 configOptions = {.name = "re_nsyshid"};
     if (WUPSConfigAPI_Init(configOptions, ConfigMenuOpenedCallback, ConfigMenuClosedCallback) != WUPSCONFIG_API_RESULT_SUCCESS) {

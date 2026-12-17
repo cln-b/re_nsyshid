@@ -22,8 +22,14 @@
 }
 
 void TCPClientStream::send(const void *what, size_t size) {
-    if (::send(mSocket, what, size, MSG_NOSIGNAL) < 0)
-        throw std::runtime_error("TCP send failed");
+    const char *data = static_cast<const char *>(what);
+    while (size > 0) {
+        ssize_t sent = ::send(mSocket, data, size, MSG_NOSIGNAL);
+        if (sent <= 0)
+            throw std::runtime_error("TCP send failed");
+        data += sent;
+        size -= sent;
+    }
 }
 
 size_t TCPClientStream::receive(void *target, size_t max) {

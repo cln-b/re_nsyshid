@@ -105,7 +105,7 @@ int FSUtils::ReadFromFile(const char* path, void* data, uint32_t size)
         return err;
     }
 
-    __attribute__((aligned(0x40))) uint8_t buf[0x40];
+    __attribute__((aligned(0x40))) uint8_t buf[0x1000];
 
     uint32_t bytesRead = 0;
     while (bytesRead < size) {

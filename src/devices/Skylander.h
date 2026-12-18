@@ -1,3 +1,6 @@
+#ifndef SKYLANDER_H
+#define SKYLANDER_H
+
 #include "Device.h"
 #include <wut.h>
 
@@ -216,3 +219,5 @@ private:
 };
 
 extern SkylanderPortal g_skyportal;
+
+#endif // SKYLANDER_H

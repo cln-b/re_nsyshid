@@ -36,6 +36,8 @@ struct ConfigItemSelectSkylander {
 
 std::vector<std::string>& ConfigItemSelectSkylander_GetFavorites(void);
 
+std::string ConfigItemSelectSkylander_GetFolder(uint16_t skyId, uint16_t skyVar);
+
 void ConfigItemSelectSkylander_Init(std::string rootPath, bool favoritesPerTitle);
 
 bool ConfigItemSelectSkylander_AddToCategory(WUPSConfigCategoryHandle cat, const char* configID, const char* displayName, uint8_t slot, const char* skylanderFolder, const char* currentSkylander, SkylanderSelectedCallback callback);

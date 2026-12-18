@@ -272,6 +272,26 @@ static void populateCreateMenu(const std::optional<SubFolder> &subfolder, std::v
     }
 }
 
+static std::optional<std::string> findFolder(SubFolder folder, const std::pair<uint16_t, uint16_t> &id) {
+    std::vector<ListEntry> entries;
+    populateCreateMenu(folder, entries);
+    for (const auto &entry : entries) {
+        if (entry.type == LIST_ENTRY_TYPE_FILE && entry.skylanderId == id) {
+            return "";
+        }
+        if (entry.type == LIST_ENTRY_TYPE_DIR) {
+            if (auto rest = findFolder(entry.createFolder, id)) {
+                return entry.name + "/" + *rest;
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+std::string ConfigItemSelectSkylander_GetFolder(uint16_t skyId, uint16_t skyVar) {
+    return findFolder(SubFolder::TOP, {skyId, skyVar}).value_or("");
+}
+
 static void enterCreationMenu(ConfigItemSelectSkylander *item) {
     std::vector<ListEntry> entries;
     bool highlightSelected = true;

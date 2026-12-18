@@ -1,3 +1,6 @@
+#include "config/ConfigItemSelectSkylander.hpp"
+#include <sstream>
+#include <sys/stat.h>
 #include "skylanderendpoints.h"
 #include "../devices/Skylander.h"
 
@@ -122,9 +125,17 @@ void registerSkylanderEndpoints(HttpServer &server) {
                 uint16_t id      = uint16_t(skyId.toDouble());
                 uint16_t var     = uint16_t(skyVar.toDouble());
                 std::string name = g_skyportal.FindSkylander(id, var);
-                if (g_skyportal.CreateSkylander("/vol/external01/wiiu/re_nsyshid/Skylanders/" + name + ".sky", id, var)) {
+                const std::string folder = ConfigItemSelectSkylander_GetFolder(id, var);
+                std::string path         = "/vol/external01/wiiu/re_nsyshid/Skylanders";
+                std::stringstream parts(folder);
+                for (std::string part; std::getline(parts, part, '/');) {
+                    path += "/" + part;
+                    mkdir(path.c_str(), 0777);
+                }
+
+                if (g_skyportal.CreateSkylander(path + "/" + name + ".sky", id, var)) {
                     res["message"] = "Skylander created";
-                    res["file"]    = "/Skylanders/" + name + ".sky";
+                    res["file"]    = "/Skylanders/" + folder + name + ".sky";
                     return HttpResponse{200, res};
                 } else {
                     res["error"] = "FAILED_TO_CREATE_SKYLANDER";

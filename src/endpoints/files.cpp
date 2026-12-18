@@ -13,7 +13,9 @@ std::string urlDecode(const std::string &urlEncodedString) {
 
     while (input >> std::noskipws >> hex) {
         if (hex == '%') {
-            if (input >> std::hex >> value) {
+            char code[3] = {};
+            if (input.read(code, 2)) {
+                value = static_cast<int>(strtol(code, nullptr, 16));
                 output << static_cast<char>(value);
             }
         } else {
